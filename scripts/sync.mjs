@@ -3,7 +3,7 @@ async function f1(path){
   let out=[],offset=0,total=1;
   while(offset<total){
     await new Promise(r=>setTimeout(r,500));
-    const res=await fetch(`https://api.jolpi.ca/ergast/f1/${path}.json?limit=100&offset=${offset}`);
+    const res=await fetch(`https://api.jolpi.ca/ergast/f1/${path}.json?limit=100&offset=${offset}`,{headers:{'User-Agent':'F1PronosticPrediction/1.0 (+https://github.com/MaximeWeg/F1_Pronostic_Prediction)'}});
     if(!res.ok)throw Error(path+' '+res.status);
     const m=(await res.json()).MRData; total=+m.total; offset+=100;
     const t=m.RaceTable||m.DriverTable||m.ConstructorTable||m.StandingsTable;
