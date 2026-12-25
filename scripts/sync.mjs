@@ -24,7 +24,6 @@ const year=new Date().getUTCFullYear();
 for(const season of [year,year+1]){
   const races=await f1(season+'/races'); if(!races.length)continue;
   let drivers=await f1(season+'/drivers'), teams=await f1(season+'/constructors');
-  if(!drivers.length){drivers=await f1(season-1+'/drivers');teams=await f1(season-1+'/constructors')}
   await upsert('entries','season,kind,id',[
     ...drivers.map(d=>({season,kind:'driver',id:d.driverId,name:d.givenName+' '+d.familyName})),
     ...teams.map(t=>({season,kind:'constructor',id:t.constructorId,name:t.name}))]);
